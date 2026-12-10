@@ -1,0 +1,42 @@
+/// Represents a task in the pet task list.
+class TodoList {
+  const TodoList({
+    required this.id,
+    this.title,
+    this.description,
+    this.actionTitle,
+    this.actionUrl,
+    this.isCompleted,
+  });
+
+  /// Creates a todo item from a JSON-compatible map.
+  factory TodoList.fromJson(Map<String, dynamic> json) {
+    return TodoList(
+      id: json['id'] as String,
+      title: json['title']?.toString(),
+      description: json['description']?.toString(),
+      actionTitle: json['actionTitle']?.toString(),
+      actionUrl: json['actionUrl']?.toString(),
+      isCompleted: json['isCompleted'] as bool? ?? false,
+    );
+  }
+
+  final String id;
+  final String? title;
+  final String? description;
+  final String? actionTitle;
+  final String? actionUrl;
+  final bool? isCompleted;
+
+  /// Converts this todo item to a JSON-compatible map.
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'actionTitle': actionTitle,
+      'actionUrl': actionUrl,
+      'isCompleted': isCompleted,
+    };
+  }
+}
