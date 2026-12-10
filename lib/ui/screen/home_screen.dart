@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_pet_mka/ui/widget/base_button.dart';
 
+import '../../helper/context_extension.dart';
 import '../../service/pet_service.dart';
 import '../../service/todo_service.dart';
 import '../widget/todo_card.dart';
@@ -68,14 +69,11 @@ class HomeScreen extends StatelessWidget {
                             onPressed: () async {
                               final fed = await service.feedPet();
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      fed
-                                          ? 'Fed ${service.pet.name ?? 'pet'}!'
-                                          : 'You need at least 1 food item.',
-                                    ),
-                                  ),
+                                await context.showResultBottomSheet(
+                                  isSuccess: fed,
+                                  message: fed
+                                      ? 'Fed ${service.pet.name ?? 'pet'}!'
+                                      : 'You need at least 1 food item.',
                                 );
                               }
                             },
@@ -88,14 +86,11 @@ class HomeScreen extends StatelessWidget {
                             onPressed: () async {
                               final purchased = await service.buyFood();
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      purchased
-                                          ? 'Bought 1 ${service.food.name ?? 'food'}!'
-                                          : 'You need ${service.food.price ?? 0} coins.',
-                                    ),
-                                  ),
+                                await context.showResultBottomSheet(
+                                  isSuccess: purchased,
+                                  message: purchased
+                                      ? 'Bought 1 ${service.food.name ?? 'food'}!'
+                                      : 'You need ${service.food.price ?? 0} coins.',
                                 );
                               }
                             },
@@ -126,10 +121,9 @@ class HomeScreen extends StatelessWidget {
                                 todo.id,
                               );
                               if (completed && context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Task completed! +1 coin'),
-                                  ),
+                                await context.showResultBottomSheet(
+                                  isSuccess: true,
+                                  message: 'Task completed! +1 coin',
                                 );
                               }
                             },

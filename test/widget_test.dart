@@ -14,6 +14,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('Task Pet'), findsOneWidget);
     expect(find.text('Dash'), findsOneWidget);
