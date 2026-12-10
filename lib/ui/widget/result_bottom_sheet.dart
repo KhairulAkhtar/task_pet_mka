@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Shows a success or failure result and closes automatically after three seconds.
 class ResultBottomSheet extends StatefulWidget {
@@ -42,22 +43,22 @@ class _ResultBottomSheetState extends State<ResultBottomSheet> {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20).r,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               widget.isSuccess ? Icons.check_circle : Icons.cancel,
               color: color,
-              size: 64,
+              size: 64.r,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             Text(
               widget.message,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20.h),
             SizedBox(
               width: double.infinity,
               child: FilledButton(

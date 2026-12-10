@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:task_pet_mka/const/colour.dart';
+import 'package:task_pet_mka/helper/text_style_extension.dart';
+import 'package:task_pet_mka/ui/widget/balance_card.dart';
 import 'package:task_pet_mka/ui/widget/base_button.dart';
 
 import '../../helper/context_extension.dart';
@@ -14,28 +18,38 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Task Pet'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(
+          'Task Pet',
+          style: TextStyle(color: Colour.white).titleBold(),
+        ),
+        centerTitle: true,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      ),
       body: Consumer<PetService>(
         builder: (context, service, child) {
           return SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(20.r),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // balance display
                   Row(
                     children: [
                       Expanded(
-                        child: _BalanceCard(
+                        child: BalanceCard(
                           icon: Icons.monetization_on,
                           label: 'Coins',
                           value: service.user.coinBalance ?? 0,
                           color: Colors.amber,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12.w),
                       Expanded(
-                        child: _BalanceCard(
+                        child: BalanceCard(
                           icon: Icons.restaurant,
                           label: 'Food',
                           value: service.user.foodBalance ?? 0,
@@ -45,26 +59,25 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 24),
+                  // pet display and actions
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: EdgeInsets.all(20.r),
                       child: Column(
                         children: [
                           Text(
                             service.pet.name ?? 'My Pet',
-                            style: Theme.of(context).textTheme.headlineSmall,
+                            style: TextStyle().titleBold(),
                           ),
-                          const SizedBox(height: 16),
                           ClipRRect(
                             borderRadius: BorderRadius.circular(100),
                             child: Image.asset(
                               'assets/dash.png',
-                              width: 180,
-                              height: 180,
+                              width: 120.w,
+                              height: 120.h,
                               fit: BoxFit.contain,
                             ),
                           ),
-                          const SizedBox(height: 20),
                           BaseButton(
                             onPressed: () async {
                               final fed = await service.feedPet();
@@ -77,11 +90,22 @@ class HomeScreen extends StatelessWidget {
                                 );
                               }
                             },
-                            icon: const Icon(Icons.restaurant),
+                            icon: const Icon(
+                              Icons.restaurant,
+                              color: Colour.white,
+                            ),
                             isLoading: service.isLoadingFeedPet,
-                            child: const Text('Feed Pet'),
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primary,
+                            child: Text(
+                              'Feed Pet',
+                              style: TextStyle(
+                                color: Colour.white,
+                              ).labelNormal(),
+                            ),
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: 12.h),
                           BaseButton(
                             onPressed: () async {
                               final purchased = await service.buyFood();
@@ -98,18 +122,20 @@ class HomeScreen extends StatelessWidget {
                             icon: const Icon(Icons.shopping_cart),
                             child: Text(
                               'Buy ${service.food.name ?? 'Food'} (${service.food.price ?? 0} coins)',
+                              style: TextStyle().labelNormal(),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24.h),
+                  Text('Your Tasks', style: TextStyle().titleBold()),
                   Text(
-                    'Your Tasks',
-                    style: Theme.of(context).textTheme.titleLarge,
+                    'Earn coins by completing tasks!',
+                    style: TextStyle().tooltipSmallLight(),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 14.h),
                   Consumer<TodoService>(
                     builder: (context, todoService, child) {
                       return Column(
@@ -137,44 +163,6 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _BalanceCard extends StatelessWidget {
-  const _BalanceCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final int value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label),
-                  Text('$value', style: Theme.of(context).textTheme.titleLarge),
-                ],
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

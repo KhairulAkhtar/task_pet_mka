@@ -33,6 +33,7 @@ class MyApp extends StatelessWidget {
         splitScreenMode: false,
         child: MaterialApp(
           title: 'Task Pet',
+          debugShowCheckedModeBanner: false,
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
             useMaterial3: true,

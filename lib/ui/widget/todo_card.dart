@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task_pet_mka/const/colour.dart';
+import 'package:task_pet_mka/helper/text_style_extension.dart';
 
 import '../../model/todo_list.dart';
 
@@ -16,51 +18,68 @@ class TodoCard extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: GestureDetector(
+        onTap: isCompleted || todo.isLoading == true ? null : onAction,
+        child: Column(
           children: [
-            Icon(
-              isCompleted ? Icons.check_circle : Icons.radio_button_unchecked,
-              color: isCompleted ? Colors.green : Colors.grey,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
+            Padding(
+              padding: EdgeInsets.all(16).r,
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Icon(
+                    isCompleted
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                    color: isCompleted ? Colors.green : Colors.grey,
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          todo.title ?? 'Untitled',
+                          style: TextStyle(
+                            color: Colour.black,
+                          ).titleRegularNormal(),
+                        ),
+                        SizedBox(height: 4.h),
+                        Text(
+                          todo.description ?? '',
+                          style: TextStyle(
+                            color: Colour.black,
+                          ).titleRegularLight(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Divider(height: 30.h, color: Colour.mercury),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0).r,
+              child: Row(
+                children: [
                   Text(
-                    todo.title ?? 'Untitled',
-                    style: Theme.of(context).textTheme.titleMedium,
+                    isCompleted ? 'Completed' : todo.actionTitle ?? 'Complete',
+                    style: TextStyle(
+                      color: isCompleted
+                          ? Colour.rainbowGrey
+                          : Theme.of(context).colorScheme.primary,
+                    ).titleRegularNormal(),
                   ),
-                  const SizedBox(height: 4),
-                  Text(todo.description ?? ''),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      TextButton(
-                        onPressed: isCompleted || todo.isLoading == true
-                            ? null
-                            : onAction,
-                        child: Text(
-                          isCompleted
-                              ? 'Completed'
-                              : todo.actionTitle ?? 'Complete',
-                        ),
+                  SizedBox(width: 10.w),
+                  if (todo.isLoading == true)
+                    SizedBox(
+                      width: 16.w,
+                      height: 16.h,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
-                      const SizedBox(width: 4),
-                      if (todo.isLoading == true)
-                        const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colour.white,
-                          ),
-                        ),
-                    ],
-                  ),
+                    ),
                 ],
               ),
             ),
