@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../service/pet_service.dart';
+import '../service/todo_service.dart';
+import 'shared/todo_card.dart';
 
 /// Displays the pet, local balances, and pet actions.
 class HomeScreen extends StatelessWidget {
@@ -99,6 +101,35 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Your Tasks',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 12),
+                  Consumer<TodoService>(
+                    builder: (context, todoService, child) {
+                      return Column(
+                        children: todoService.todos.map((todo) {
+                          return TodoCard(
+                            todo: todo,
+                            onAction: () {
+                              final completed = todoService.completeTodo(
+                                todo.id,
+                              );
+                              if (completed) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Task completed! +1 coin'),
+                                  ),
+                                );
+                              }
+                            },
+                          );
+                        }).toList(),
+                      );
+                    },
                   ),
                 ],
               ),

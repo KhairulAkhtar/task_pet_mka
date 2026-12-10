@@ -21,5 +21,8 @@ void main() {
     expect(find.text('Food'), findsOneWidget);
     expect(find.text('Feed Pet'), findsOneWidget);
     expect(find.text('Buy Kibble (2 coins)'), findsOneWidget);
+    expect(find.text('Your Tasks'), findsOneWidget);
+    expect(find.text('Open App'), findsOneWidget);
+    expect(find.text('Check In'), findsOneWidget);
   });
 }

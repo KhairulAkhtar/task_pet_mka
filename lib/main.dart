@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'screen/home_screen.dart';
 import 'service/pet_service.dart';
+import 'service/todo_service.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,8 +14,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => PetService(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => PetService()),
+        ChangeNotifierProxyProvider<PetService, TodoService>(
+          create: (context) => TodoService(context.read<PetService>()),
+          update: (_, petService, todoService) =>
+              todoService ?? TodoService(petService),
+        ),
+      ],
       child: MaterialApp(
         title: 'Task Pet',
         theme: ThemeData(
