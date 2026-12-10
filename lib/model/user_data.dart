@@ -22,6 +22,21 @@ class UserData {
   final int? coinBalance;
   final int? foodBalance;
 
+  /// Creates a copy with selectively updated balances.
+  UserData copyWith({
+    String? id,
+    String? name,
+    int? coinBalance,
+    int? foodBalance,
+  }) {
+    return UserData(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      coinBalance: coinBalance ?? this.coinBalance,
+      foodBalance: foodBalance ?? this.foodBalance,
+    );
+  }
+
   /// Converts this user to a JSON-compatible map.
   Map<String, dynamic> toJson() {
     return {

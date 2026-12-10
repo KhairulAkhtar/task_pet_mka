@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../service/pet_service.dart';
+
+/// Displays the pet, local balances, and pet actions.
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Task Pet'), centerTitle: true),
+      body: Consumer<PetService>(
+        builder: (context, service, child) {
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _BalanceCard(
+                          icon: Icons.monetization_on,
+                          label: 'Coins',
+                          value: service.user.coinBalance ?? 0,
+                          color: Colors.amber,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _BalanceCard(
+                          icon: Icons.restaurant,
+                          label: 'Food',
+                          value: service.user.foodBalance ?? 0,
+                          color: Colors.orange,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        children: [
+                          Text(
+                            service.pet.name ?? 'My Pet',
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                          const SizedBox(height: 16),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: Image.asset(
+                              'assets/dash.png',
+                              width: 180,
+                              height: 180,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          FilledButton.icon(
+                            onPressed: () {
+                              final fed = service.feedPet();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    fed
+                                        ? '${service.pet.name ?? 'Your pet'} was fed!'
+                                        : 'You need food to feed ${service.pet.name ?? 'your pet'}.',
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.restaurant),
+                            label: const Text('Feed Pet'),
+                          ),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              final purchased = service.buyFood();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    purchased
+                                        ? 'Bought 1 ${service.food.name ?? 'food'}!'
+                                        : 'You need ${service.food.price ?? 0} coins.',
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.shopping_cart),
+                            label: Text(
+                              'Buy ${service.food.name ?? 'Food'} (${service.food.price ?? 0} coins)',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _BalanceCard extends StatelessWidget {
+  const _BalanceCard({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final int value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Icon(icon, color: color),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label),
+                  Text('$value', style: Theme.of(context).textTheme.titleLarge),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
