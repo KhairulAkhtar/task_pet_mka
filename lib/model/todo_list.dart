@@ -7,6 +7,7 @@ class TodoList {
     this.actionTitle,
     this.actionUrl,
     this.isCompleted,
+    this.isLoading = false,
   });
 
   /// Creates a todo item from a JSON-compatible map.
@@ -27,6 +28,7 @@ class TodoList {
   final String? actionTitle;
   final String? actionUrl;
   final bool? isCompleted;
+  final bool isLoading;
 
   /// Creates a copy with optionally changed completion state.
   TodoList copyWith({
@@ -36,6 +38,7 @@ class TodoList {
     String? actionTitle,
     String? actionUrl,
     bool? isCompleted,
+    bool? isLoading,
   }) {
     return TodoList(
       id: id ?? this.id,
@@ -44,6 +47,7 @@ class TodoList {
       actionTitle: actionTitle ?? this.actionTitle,
       actionUrl: actionUrl ?? this.actionUrl,
       isCompleted: isCompleted ?? this.isCompleted,
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 

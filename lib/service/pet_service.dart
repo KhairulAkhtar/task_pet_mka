@@ -17,12 +17,21 @@ class PetService extends ChangeNotifier {
   UserData user;
   Pet pet;
   PetItem food;
+  bool isLoadingFeedPet = false;
+  bool isLoadingBuyFood = false;
 
   /// Purchases one food item when the user has enough coins.
-  bool buyFood() {
+  Future<bool> buyFood() async {
+    isLoadingBuyFood = true;
+    notifyListeners();
+    // delay to simulate loading
+    await Future.delayed(const Duration(seconds: 1));
+
     final balance = user.coinBalance ?? 0;
     final price = food.price ?? 0;
     if (balance < price) {
+      isLoadingBuyFood = false;
+      notifyListeners();
       return false;
     }
 
@@ -30,18 +39,26 @@ class PetService extends ChangeNotifier {
       coinBalance: balance - price,
       foodBalance: (user.foodBalance ?? 0) + 1,
     );
+    isLoadingBuyFood = false;
     notifyListeners();
     return true;
   }
 
   /// Feeds the pet when at least one food item is available.
-  bool feedPet() {
+  Future<bool> feedPet() async {
+    isLoadingFeedPet = true;
+    notifyListeners();
+    // delay to simulate loading
+    await Future.delayed(const Duration(seconds: 1));
     final balance = user.foodBalance ?? 0;
     if (balance < 1) {
+      isLoadingFeedPet = false;
+      notifyListeners();
       return false;
     }
 
     user = user.copyWith(foodBalance: balance - 1);
+    isLoadingFeedPet = false;
     notifyListeners();
     return true;
   }

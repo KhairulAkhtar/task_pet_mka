@@ -15,14 +15,19 @@ class TodoService extends ChangeNotifier {
   final List<TodoList> todos;
 
   /// Completes a task once and awards exactly one coin.
-  bool completeTodo(String todoId) {
+  Future<bool> completeTodo(String todoId) async {
     final index = todos.indexWhere((todo) => todo.id == todoId);
     if (index == -1 || todos[index].isCompleted == true) {
       return false;
     }
+    todos[index] = todos[index].copyWith(isLoading: true);
+    notifyListeners();
+
+    await Future.delayed(const Duration(seconds: 1)); // Simulate loading
 
     todos[index] = todos[index].copyWith(isCompleted: true);
     petService.addCoin();
+    todos[index] = todos[index].copyWith(isLoading: false);
     notifyListeners();
     return true;
   }

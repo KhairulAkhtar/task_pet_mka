@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import 'screen/home_screen.dart';
+import 'ui/screen/home_screen.dart';
 import 'service/pet_service.dart';
 import 'service/todo_service.dart';
 
@@ -23,13 +24,21 @@ class MyApp extends StatelessWidget {
               todoService ?? TodoService(petService),
         ),
       ],
-      child: MaterialApp(
-        title: 'Task Pet',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          useMaterial3: true,
+      child: ScreenUtilInit(
+        minTextAdapt: true,
+        ensureScreenSize: true,
+        enableScaleText: () => true,
+        fontSizeResolver: (fontSize, instance) =>
+            FontSizeResolvers.radius(fontSize, instance),
+        splitScreenMode: false,
+        child: MaterialApp(
+          title: 'Task Pet',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            useMaterial3: true,
+          ),
+          home: const HomeScreen(),
         ),
-        home: const HomeScreen(),
       ),
     );
   }

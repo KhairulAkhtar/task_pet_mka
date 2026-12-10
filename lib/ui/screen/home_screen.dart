@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:task_pet_mka/ui/widget/base_button.dart';
 
-import '../service/pet_service.dart';
-import '../service/todo_service.dart';
-import 'shared/todo_card.dart';
+import '../../service/pet_service.dart';
+import '../../service/todo_service.dart';
+import '../widget/todo_card.dart';
 
 /// Displays the pet, local balances, and pet actions.
 class HomeScreen extends StatelessWidget {
@@ -63,38 +64,44 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 20),
-                          FilledButton.icon(
-                            onPressed: () {
-                              final fed = service.feedPet();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    fed
-                                        ? '${service.pet.name ?? 'Your pet'} was fed!'
-                                        : 'You need food to feed ${service.pet.name ?? 'your pet'}.',
+                          BaseButton(
+                            onPressed: () async {
+                              final fed = await service.feedPet();
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      fed
+                                          ? 'Fed ${service.pet.name ?? 'pet'}!'
+                                          : 'You need at least 1 food item.',
+                                    ),
                                   ),
-                                ),
-                              );
+                                );
+                              }
                             },
                             icon: const Icon(Icons.restaurant),
-                            label: const Text('Feed Pet'),
+                            isLoading: service.isLoadingFeedPet,
+                            child: const Text('Feed Pet'),
                           ),
                           const SizedBox(height: 12),
-                          OutlinedButton.icon(
-                            onPressed: () {
-                              final purchased = service.buyFood();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    purchased
-                                        ? 'Bought 1 ${service.food.name ?? 'food'}!'
-                                        : 'You need ${service.food.price ?? 0} coins.',
+                          BaseButton(
+                            onPressed: () async {
+                              final purchased = await service.buyFood();
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      purchased
+                                          ? 'Bought 1 ${service.food.name ?? 'food'}!'
+                                          : 'You need ${service.food.price ?? 0} coins.',
+                                    ),
                                   ),
-                                ),
-                              );
+                                );
+                              }
                             },
+                            isLoading: service.isLoadingBuyFood,
                             icon: const Icon(Icons.shopping_cart),
-                            label: Text(
+                            child: Text(
                               'Buy ${service.food.name ?? 'Food'} (${service.food.price ?? 0} coins)',
                             ),
                           ),
@@ -114,11 +121,11 @@ class HomeScreen extends StatelessWidget {
                         children: todoService.todos.map((todo) {
                           return TodoCard(
                             todo: todo,
-                            onAction: () {
-                              final completed = todoService.completeTodo(
+                            onAction: () async {
+                              final completed = await todoService.completeTodo(
                                 todo.id,
                               );
-                              if (completed) {
+                              if (completed && context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
                                     content: Text('Task completed! +1 coin'),

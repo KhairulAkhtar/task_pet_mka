@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_pet_mka/const/colour.dart';
 
 import '../../model/todo_list.dart';
 
@@ -36,13 +37,29 @@ class TodoCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(todo.description ?? ''),
                   const SizedBox(height: 10),
-                  TextButton(
-                    onPressed: isCompleted ? null : onAction,
-                    child: Text(
-                      isCompleted
-                          ? 'Completed'
-                          : todo.actionTitle ?? 'Complete',
-                    ),
+                  Row(
+                    children: [
+                      TextButton(
+                        onPressed: isCompleted || todo.isLoading == true
+                            ? null
+                            : onAction,
+                        child: Text(
+                          isCompleted
+                              ? 'Completed'
+                              : todo.actionTitle ?? 'Complete',
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      if (todo.isLoading == true)
+                        const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colour.white,
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
